@@ -48,6 +48,7 @@
   ],
   "exclude": [
     "node_modules",
+    "tests/e2e",
     "out",
     ".next",
     "public/_documents/sw.js"
