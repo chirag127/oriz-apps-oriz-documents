@@ -61,3 +61,8 @@ generated:
 - Six new PDF tools: sign, fill forms, redact, page numbers and watermark, OCR to fields, summary and Q&A. Redaction rasterizes only the redacted pages so hidden text is removed, not covered.
 - OCR uses Tesseract.js 7 with LSTM cores and English `4.0.0_best_int` data served from `/pdf/tesseract/` (no CDN). It downloads only after the user selects Run OCR.
 - Invoice: GSTIN format + Mod-36 checksum, intra/inter-state hint, offline HSN/SAC table with GST rates, NPCI `upi://pay` QR via `uqr`.
+
+## Move into the oriz-apps umbrella (2026-12-11)
+
+- The owner chose one umbrella repo, `oriz-apps`, with every app at `apps/oriz-<name>`. This repo moved from `repos/own/public/oriz-documents` to `repos/own/public/oriz-apps/apps/oriz-documents`.
+- No code changed. The repo never used a path outside its own folder, because the kit packages are vendored tarballs. Only the docs name the new location and the kit path (`../../../oriz-kit/.tarballs/`).

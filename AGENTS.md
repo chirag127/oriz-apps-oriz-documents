@@ -8,6 +8,12 @@ Free document tools that run in the browser, all served from one domain:
 
 Files never leave the device. Read `okf/index.md` first. It links the architecture, the commands and the decisions.
 
+## Location
+
+- Repository `chirag127/oriz-documents`. In the workspace it is a Git submodule of the `oriz-apps` umbrella at `repos/own/public/oriz-apps/apps/oriz-documents` (moved there on 2026-12-11 from `repos/own/public/oriz-documents`).
+- The umbrella only records which commit of this repo is current. Commit and push here first, then bump the pointer in `oriz-apps`.
+- The build reads nothing outside this folder. Kit packages come from `vendor/` tarballs. The kit itself is at `repos/own/public/oriz-kit`, which is `../../../oriz-kit` from this repo.
+
 ## Stack
 
 - Next.js 16.5.1 App Router with `output: 'export'` and `trailingSlash: true`.
@@ -54,7 +60,7 @@ Each command exits non-zero on failure.
 - `vendor/` holds every oriz-kit tarball at kit HEAD (oz-ai 3.0.0, ai-settings 0.2.1, layout 0.2.1, ads, auth, consent, seo, sync, telegram). Delete `.next` before building after a tarball change.
 - Every AI call passes a `feature` id from `lib/ai-features.ts`. Each feature has the privacy floor `no-log` (files, personal and money details), so `lib/ai.ts` `resolvePrivacy()` never sends them to tiers that may log prompts.
 - `components/shell/SiteShell.tsx` builds the sidebar from `lib/pdf/registry.ts` on the server; `DocsShell.tsx` is the client wrapper.
-- To update the shell: run `pnpm pack --pack-destination <this repo>/vendor` in `oriz-kit/packages/layout`, then `pnpm install`.
+- To update kit packages: copy the new tarballs from `../../../oriz-kit/.tarballs/` (that is `repos/own/public/oriz-kit/.tarballs/`) into `vendor/`, or run `pnpm pack --pack-destination <this repo>/vendor` in `oriz-kit/packages/<name>`. Then update the `file:` versions in `package.json` and `pnpm-workspace.yaml`, delete `.next` and run `pnpm install`.
 - `lib/seo.ts` and `lib/ai.ts` are still local modules. They are written to be swapped for `@chirag127/seo` and `@chirag127/oz-ai` without changing pages.
 
 ## Knowledge
