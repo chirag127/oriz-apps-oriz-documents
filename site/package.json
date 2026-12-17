@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Free browser-only document tools on oriz.in: PDF tools, invoice generator, and ATS resume builder.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
