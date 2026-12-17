@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Documents knowledge
 description: Architecture, commands and decisions for the oriz-documents site (PDF tools, invoice, resume on oriz.in).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Documents knowledge

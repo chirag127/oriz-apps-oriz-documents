@@ -65,4 +65,4 @@ generated:
 ## Move into the oriz-apps umbrella (2026-12-11)
 
 - The owner chose one umbrella repo, `oriz-apps`, with every app at `apps/oriz-<name>`. This repo moved from `repos/own/public/oriz-documents` to `repos/own/public/oriz-apps/apps/oriz-documents`.
-- No code changed. The repo never used a path outside its own folder, because the kit packages are vendored tarballs. Only the docs name the new location and the kit path (`../../../oriz-kit/.tarballs/`).
+- No code changed. The repo never used a path outside its own folder, because the kit packages are vendored tarballs. Only the docs name the new location and the kit path (`../../../oriz-misc/subs/oriz-kit/.tarballs/`).

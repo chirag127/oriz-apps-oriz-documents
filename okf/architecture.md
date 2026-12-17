@@ -13,7 +13,7 @@ generated:
 
 - Since 2026-12-11 this repo is a Git submodule of the `oriz-apps` umbrella at `apps/oriz-documents`. The workspace path is `repos/own/public/oriz-apps/apps/oriz-documents`. It used to be `repos/own/public/oriz-documents`.
 - The folder name matches the repository name. `oriz-apps` records only the current commit, so changes are committed and pushed here first.
-- Nothing in the build, the scripts or CI reads a path outside this folder. Kit packages are vendored tarballs in `vendor/`. Their source, `oriz-kit/.tarballs/`, is `../../../oriz-kit/.tarballs/` from here.
+- Nothing in the build, the scripts or CI reads a path outside this folder. Kit packages are vendored tarballs in `vendor/`. Their source, `oriz-kit/.tarballs/`, is `../../../oriz-misc/subs/oriz-kit/.tarballs/` from here.
 
 ## Folders on one domain
 
