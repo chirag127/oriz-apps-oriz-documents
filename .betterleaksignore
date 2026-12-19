@@ -1,0 +1,5 @@
+# False positives: test fixture passwords and a UI label ("Hide password").
+25b858ea4726753b68ecb5f2eea87c2c84cc765c:tests/unit/pdf-new-ops.test.ts:generic-password:145
+25b858ea4726753b68ecb5f2eea87c2c84cc765c:tests/unit/pdf-new-ops.test.ts:generic-password:146
+25b858ea4726753b68ecb5f2eea87c2c84cc765c:tests/unit/pdf-new-ops.test.ts:generic-password:165
+25b858ea4726753b68ecb5f2eea87c2c84cc765c:components/pdf/tools/DecryptTool.tsx:generic-password:101
