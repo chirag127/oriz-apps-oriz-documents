@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: Decisions behind oriz-documents (framework, asset prefix, PDF libraries, PWA, JS budget, swappable shell).
+title: "Decisions"
+description: "Decisions behind oriz-documents (framework, asset prefix, PDF libraries, PWA, JS budget, swappable shell)."
 tags: [decisions, nextjs, pwa, budget]
-generated:
-  by: claude
-  at: 2026-12-10
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions

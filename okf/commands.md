@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: Build, test, lint, budget, e2e and store commands for oriz-documents, with healthy output.
+title: "Commands"
+description: "Build, test, lint, budget, e2e and store commands for oriz-documents, with healthy output."
 tags: [commands, ci]
-generated:
-  by: claude
-  at: 2026-12-10
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Commands

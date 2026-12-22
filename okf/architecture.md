@@ -1,10 +1,9 @@
 ---
 type: Architecture
-description: How oriz-documents is built and served as three folders on oriz.in from one static Next.js export.
+title: "Architecture"
+description: "How oriz-documents is built and served as three folders on oriz.in from one static Next.js export."
 tags: [architecture, nextjs, pwa, cloudflare]
-generated:
-  by: claude
-  at: 2026-12-10
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture
