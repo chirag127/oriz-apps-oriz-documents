@@ -51,6 +51,22 @@ describe('serialize / parseResume round-trip', () => {
   it('parseResume throws on invalid JSON', () => {
     expect(() => parseResume('{ not json')).toThrow();
   });
+  it.each(['null', '42', '[]', '{}', '{"unrelated":"data"}', '{"basics":null}'])(
+    'rejects non-resume JSON without replacing a saved draft: %s',
+    (text) => {
+      const draft = sampleResume();
+      save(draft);
+      try {
+        expect(() => parseResume(text)).toThrow(/resume/i);
+        expect(load()).toEqual(draft);
+      } finally {
+        clear();
+      }
+    },
+  );
+  it('accepts a partial resume with basics', () => {
+    expect(parseResume('{"basics":{"name":"Grace"}}').basics.name).toBe('Grace');
+  });
 });
 
 describe('fileName', () => {

@@ -100,8 +100,20 @@ describe('compress (lossless)', () => {
   });
   it('keeps metadata when asked', async () => {
     const out = await compressPdfLosslessBytes(await makePdf(1, 200, 'Kept'), { stripMetadata: false });
-    expect(out.byteLength).toBeGreaterThan(0);
-    expect(await getPdfPageCount(out)).toBe(1);
+    const doc = await PDFDocument.load(out, { updateMetadata: false });
+    expect(doc.getTitle()).toBe('Kept');
+    expect(doc.getAuthor()).toBe('Someone');
+    expect(doc.getPageCount()).toBe(1);
+  });
+  it.each([true, false])('keeps filled form fields when stripMetadata is %s', async (stripMetadata) => {
+    const source = await PDFDocument.create();
+    const page = source.addPage([200, 300]);
+    const field = source.getForm().createTextField('reference');
+    field.setText('Synthetic reference');
+    field.addToPage(page);
+    const out = await compressPdfLosslessBytes(await source.save(), { stripMetadata });
+    const doc = await PDFDocument.load(out);
+    expect(doc.getForm().getTextField('reference').getText()).toBe('Synthetic reference');
   });
   it('reports size change', () => {
     expect(sizeChange(1000, 750)).toEqual({ savedBytes: 250, percent: 25 });
@@ -162,6 +174,20 @@ describe('ZIP export (split and PDF to images)', () => {
     const files = unzipSync(zip);
     expect(Object.keys(files).sort()).toEqual(['a-1.pdf', 'a.pdf', 'page-1.png']);
     expect(Array.from(files['a-1.pdf'] ?? [])).toEqual([3]);
+  });
+  it.each([
+    ['a.pdf', 'a.pdf', 'a-1.pdf'],
+    ['a-1.pdf', 'a.pdf', 'a.pdf'],
+  ])('keeps every payload when generated names collide: %j', async (...names) => {
+    const zip = await createZipBytes(
+      names.map((name, index) => ({ name, bytes: new Uint8Array([index + 1]) })),
+    );
+    const files = unzipSync(zip);
+    expect(
+      Object.values(files)
+        .map((bytes) => bytes[0])
+        .sort(),
+    ).toEqual([1, 2, 3]);
   });
   it('rejects an empty list', async () => {
     await expect(createZipBytes([])).rejects.toThrow();

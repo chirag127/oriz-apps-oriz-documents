@@ -78,29 +78,24 @@ export async function splitPdfBytes(
 }
 
 /**
- * Lossless structural compression: copies pages into a fresh PDF with object streams enabled
+ * Lossless structural compression: rewrites the document with object streams enabled
  * and optionally clears metadata fields. Preserves vector text and searchability.
  */
 export async function compressPdfLosslessBytes(
   bytes: Uint8Array,
   options: CompressLosslessOptions = { stripMetadata: true },
 ): Promise<Uint8Array> {
-  const { PDFDocument } = await loadPdfLib();
-  const source = await PDFDocument.load(bytes);
-  const clean = await PDFDocument.create();
-  const pages = await clean.copyPages(source, source.getPageIndices());
-  for (const page of pages) {
-    clean.addPage(page);
-  }
+  const { PDFDocument, PDFName, PDFRef } = await loadPdfLib();
+  const source = await PDFDocument.load(bytes, { updateMetadata: false });
   if (options.stripMetadata) {
-    clean.setTitle('');
-    clean.setAuthor('');
-    clean.setSubject('');
-    clean.setKeywords([]);
-    clean.setProducer('');
-    clean.setCreator('');
+    const info = source.context.trailerInfo.Info;
+    if (info instanceof PDFRef) source.context.delete(info);
+    delete source.context.trailerInfo.Info;
+    const metadata = source.catalog.get(PDFName.of('Metadata'));
+    if (metadata instanceof PDFRef) source.context.delete(metadata);
+    source.catalog.delete(PDFName.of('Metadata'));
   }
-  return clean.save({ useObjectStreams: true });
+  return source.save({ useObjectStreams: true });
 }
 
 const DEFAULT_MARGIN_PT = 24;
@@ -147,12 +142,20 @@ export async function createZipBytes(entries: readonly ZipEntryInput[]): Promise
     throw new Error('No files to archive.');
   }
   const { zipSync } = await import('fflate');
+  const reserved = new Set(entries.map((entry) => entry.name));
   const seen = new Map<string, number>();
-  const files: Record<string, [Uint8Array, { level: 0 }]> = {};
+  const files: Record<string, [Uint8Array, { level: 0 }]> = Object.create(null);
   for (const entry of entries) {
-    const count = seen.get(entry.name) ?? 0;
-    seen.set(entry.name, count + 1);
-    const uniqueName = count === 0 ? entry.name : deduplicateName(entry.name, count);
+    let count = seen.get(entry.name) ?? 0;
+    let uniqueName = entry.name;
+    if (count > 0) {
+      do {
+        uniqueName = deduplicateName(entry.name, count++);
+      } while (reserved.has(uniqueName) || Object.hasOwn(files, uniqueName));
+    } else {
+      count = 1;
+    }
+    seen.set(entry.name, count);
     files[uniqueName] = [entry.bytes, { level: 0 }];
   }
   return zipSync(files);

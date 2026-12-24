@@ -24,7 +24,7 @@ export function DocsShell({ nav, footer, brandIcon, children }: DocsShellProps) 
         linkComponent={Link}
         footer={footer}
         search={false}
-        mainClassName="block"
+        mainClassName="block min-w-0"
       >
         {children}
       </KitShell>

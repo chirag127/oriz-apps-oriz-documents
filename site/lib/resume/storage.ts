@@ -93,9 +93,21 @@ export function serialize(r: ResumeData): string {
   return JSON.stringify(r, null, 2);
 }
 
-/** Parse JSON text into a validated ResumeData. Throws on invalid JSON. */
+/** Parse a resume export, rejecting unrelated JSON before it can replace a draft. */
 export function parseResume(text: string): ResumeData {
-  return coerceResume(JSON.parse(text));
+  const input: unknown = JSON.parse(text);
+  if (
+    !input ||
+    typeof input !== 'object' ||
+    Array.isArray(input) ||
+    !('basics' in input) ||
+    !input.basics ||
+    typeof input.basics !== 'object' ||
+    Array.isArray(input.basics)
+  ) {
+    throw new Error('Choose a resume JSON file exported from this builder.');
+  }
+  return coerceResume(input);
 }
 
 /** Suggested download filename from the resume name. Pure. */

@@ -51,19 +51,19 @@ export default function HomePage() {
         ]}
       />
       <section className="space-y-4 py-6 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Free document tools in your browser</h1>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Free document tools in your browser</h1>
+        <p className="mx-auto max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           Work with PDFs, invoices and resumes without uploading anything. No sign-up, no watermark.
         </p>
       </section>
       <ul className="mt-6 grid gap-4 sm:grid-cols-3">
         {APPS.map(({ href, name, text, Icon }) => (
-          <li key={href}>
+          <li key={href} className="min-w-0">
             <Link
               href={href}
-              className="flex h-full flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs transition-colors hover:bg-muted"
+              className="flex h-full min-w-0 flex-col gap-3 rounded-md border bg-card p-5 break-words transition-colors hover:bg-muted focus-visible:bg-muted motion-reduce:transition-none"
             >
-              <span className="grid size-10 place-items-center rounded-lg bg-muted">
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-muted">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <span className="text-lg font-semibold">{name}</span>
